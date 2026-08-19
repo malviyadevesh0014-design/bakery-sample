@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aata & Ember — Wood-Fired Bakery, Bhopal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ember-black: #1F1B16;
+    --char: #2A241C;
+    --flour: #F7F2E9;
+    --flour-dim: #EDE5D3;
+    --ember: #C1440E;
+    --wheat: #C9A227;
+    --clay: #8B5E3C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--flour);
+    color: var(--ember-black);
+    font-family: 'Work Sans', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: inherit; }
+
+  img { max-width: 100%; display: block; }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(247,242,233,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(31,27,22,0.08);
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--ember); }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .nav-links a {
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0%; height: 1.5px;
+    background: var(--ember);
+    transition: width 0.25s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--ember-black);
+    color: var(--flour);
+    padding: 10px 20px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background 0.2s ease;
+  }
+  .nav-cta:hover { background: var(--ember); }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    background: var(--ember-black);
+    color: var(--flour);
+    position: relative;
+    overflow: hidden;
+    padding: 120px 0 90px;
+  }
+  header.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 700px 400px at 85% 15%, rgba(193,68,14,0.28), transparent 60%),
+      radial-gradient(ellipse 500px 300px at 10% 90%, rgba(201,162,39,0.14), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: center;
+  }
+  @media (max-width: 860px) {
+    .hero-inner { grid-template-columns: 1fr; }
+  }
+  .eyebrow {
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--wheat);
+    font-weight: 500;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 22px; height: 1px;
+    background: var(--wheat);
+  }
+  h1.headline {
+    font-size: clamp(2.4rem, 5.2vw, 4rem);
+    line-height: 1.04;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  h1.headline em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--wheat);
+  }
+  .hero-sub {
+    font-size: 1.08rem;
+    color: rgba(247,242,233,0.72);
+    max-width: 46ch;
+    margin-bottom: 34px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ember);
+    color: var(--flour);
+    padding: 14px 26px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.94rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #a83a0c; transform: translateY(-1px); }
+  .btn-ghost {
+    border: 1px solid rgba(247,242,233,0.35);
+    color: var(--flour);
+    padding: 14px 26px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.94rem;
+    transition: border-color 0.2s ease;
+  }
+  .btn-ghost:hover { border-color: var(--flour); }
+
+  /* Today's bake board — signature element */
+  .bake-board {
+    background: var(--char);
+    border: 1px solid rgba(201,162,39,0.25);
+    border-radius: 4px;
+    padding: 26px 24px;
+    position: relative;
+  }
+  .bake-board::before {
+    content: 'TODAY';
+    position: absolute;
+    top: -11px; left: 20px;
+    background: var(--ember);
+    color: var(--flour);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+  .bake-board h3 {
+    font-size: 1.3rem;
+    margin: 8px 0 4px;
+    color: var(--flour);
+  }
+  .bake-board .loaf-note {
+    font-size: 0.86rem;
+    color: rgba(247,242,233,0.6);
+    margin-bottom: 18px;
+  }
+  .bake-list { list-style: none; }
+  .bake-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-top: 1px solid rgba(247,242,233,0.08);
+    font-size: 0.88rem;
+    color: rgba(247,242,233,0.85);
+  }
+  .bake-list li:first-child { border-top: none; }
+  .bake-list .status {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+  .status.hot { background: rgba(193,68,14,0.2); color: #ff8a56; }
+  .status.left { background: rgba(201,162,39,0.18); color: var(--wheat); }
+  .status.sold { background: rgba(247,242,233,0.08); color: rgba(247,242,233,0.4); }
+
+  /* ---------- Charred divider ---------- */
+  .char-divider {
+    height: 14px;
+    background: repeating-linear-gradient(
+      -55deg,
+      var(--ember-black) 0 10px,
+      var(--char) 10px 20px
+    );
+  }
+
+  /* ---------- Section shared ---------- */
+  section { padding: 88px 0; }
+  .section-head { max-width: 60ch; margin-bottom: 52px; }
+  .section-head .eyebrow { color: var(--clay); }
+  .section-head .eyebrow::before { background: var(--clay); }
+  .section-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
+  .section-head p { color: rgba(31,27,22,0.62); margin-top: 12px; font-size: 1.02rem; }
+
+  /* ---------- Process (real sequence — numbered legitimately) ---------- */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(31,27,22,0.1);
+    border: 1px solid rgba(31,27,22,0.1);
+  }
+  @media (max-width: 820px) {
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .process-step {
+    background: var(--flour);
+    padding: 32px 26px;
+  }
+  .process-step .num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 2.2rem;
+    color: var(--ember);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .process-step h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .process-step p { font-size: 0.88rem; color: rgba(31,27,22,0.6); }
+
+  /* ---------- Menu ---------- */
+  .menu-section { background: var(--flour-dim); }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  @media (max-width: 820px) {
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+  .menu-card {
+    background: var(--flour);
+    border: 1px solid rgba(31,27,22,0.08);
+    padding: 28px 24px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(31,27,22,0.08);
+  }
+  .menu-card .tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--wheat);
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .menu-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .menu-card p { font-size: 0.88rem; color: rgba(31,27,22,0.6); margin-bottom: 16px; }
+  .menu-card .price {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    color: var(--ember-black);
+    font-weight: 500;
+  }
+
+  /* ---------- Quote ---------- */
+  .quote-section {
+    background: var(--ember-black);
+    color: var(--flour);
+    text-align: center;
+    padding: 100px 0;
+  }
+  .quote-section blockquote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    max-width: 32ch;
+    margin: 0 auto 20px;
+    line-height: 1.3;
+  }
+  .quote-section cite {
+    font-style: normal;
+    font-size: 0.85rem;
+    color: rgba(247,242,233,0.55);
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Visit / contact ---------- */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .visit-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-top: 1px solid rgba(31,27,22,0.1);
+    font-size: 0.92rem;
+  }
+  .info-row:last-child { border-bottom: 1px solid rgba(31,27,22,0.1); }
+  .info-row .label { color: rgba(31,27,22,0.5); }
+  .info-row .value { font-weight: 500; text-align: right; }
+
+  form { display: flex; flex-direction: column; gap: 14px; }
+  form label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(31,27,22,0.5);
+    margin-bottom: 6px;
+    display: block;
+  }
+  form input, form textarea {
+    width: 100%;
+    background: var(--flour);
+    border: 1px solid rgba(31,27,22,0.18);
+    padding: 12px 14px;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.94rem;
+    border-radius: 2px;
+    color: var(--ember-black);
+  }
+  form input:focus, form textarea:focus {
+    outline: 2px solid var(--ember);
+    outline-offset: 1px;
+  }
+  form textarea { resize: vertical; min-height: 90px; }
+  form button {
+    margin-top: 6px;
+    background: var(--ember-black);
+    color: var(--flour);
+    border: none;
+    padding: 14px 24px;
+    font-size: 0.94rem;
+    font-weight: 500;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  form button:hover { background: var(--ember); }
+  .form-note {
+    font-size: 0.8rem;
+    color: rgba(31,27,22,0.5);
+    margin-top: 4px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--char);
+    color: rgba(247,242,233,0.55);
+    padding: 40px 0;
+    font-size: 0.84rem;
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ember);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Aata <span>&</span> Ember</div>
+    <ul class="nav-links">
+      <li><a href="#process">Process</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a class="nav-cta" href="#visit">Order Ahead</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Wood-fired · Bhopal</div>
+      <h1 class="headline">Bread that remembers <em>it was once a fire.</em></h1>
+      <p class="hero-sub">A small neighbourhood bakery in Bhopal, baking naturally leavened sourdough in a wood-fired oven — one loaf at a time, six days a week.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">See today's menu</a>
+        <a href="#visit" class="btn-ghost">Find us</a>
+      </div>
+    </div>
+    <div class="bake-board reveal">
+      <h3>Wood-Fired Board</h3>
+      <p class="loaf-note">Bakes start 6:30 AM · while stocks last</p>
+      <ul class="bake-list">
+        <li>Classic Country Sourdough <span class="status hot">Fresh</span></li>
+        <li>Roasted Garlic & Herb Miche <span class="status left">3 left</span></li>
+        <li>Whole Wheat Seeded Batard <span class="status hot">Fresh</span></li>
+        <li>Jaggery Rye <span class="status sold">Sold out</span></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="char-divider"></div>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">How it's made</div>
+      <h2>Four stages, one oven</h2>
+      <p>Every loaf follows the same unhurried sequence — no shortcuts, no commercial yeast.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="num">01</div>
+        <h3>Levain, overnight</h3>
+        <p>Our starter is fed the evening before, so it's active and ready by dawn.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="num">02</div>
+        <h3>Long, cold ferment</h3>
+        <p>Dough rests 18–24 hours in the cold room, building flavour slowly.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="num">03</div>
+        <h3>Hand-shaped</h3>
+        <p>Every loaf is shaped by hand and scored just before it goes in.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="num">04</div>
+        <h3>Wood-fired bake</h3>
+        <p>Baked in a mango-wood-fired oven for that deep, blistered crust.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="menu-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Today's line-up</div>
+      <h2>What's coming out of the oven</h2>
+      <p>The board changes daily depending on what's in season — this is a typical morning.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <span class="tag">Bestseller</span>
+        <h3>Classic Country Sourdough</h3>
+        <p>Naturally leavened, 24-hour ferment, blistered crust, open crumb.</p>
+        <div class="price">₹180</div>
+      </div>
+      <div class="menu-card reveal">
+        <span class="tag">Savoury</span>
+        <h3>Roasted Garlic & Herb Miche</h3>
+        <p>A hearty round loaf folded with roasted garlic and local herbs.</p>
+        <div class="price">₹220</div>
+      </div>
+      <div class="menu-card reveal">
+        <span class="tag">Everyday</span>
+        <h3>Whole Wheat Seeded Batard</h3>
+        <p>Stone-ground atta, a mix of seeds, softer crumb for daily eating.</p>
+        <div class="price">₹160</div>
+      </div>
+      <div class="menu-card reveal">
+        <span class="tag">Limited</span>
+        <h3>Jaggery Rye</h3>
+        <p>Dark rye sweetened with jaggery instead of refined sugar.</p>
+        <div class="price">₹200</div>
+      </div>
+      <div class="menu-card reveal">
+        <span class="tag">Weekend only</span>
+        <h3>Cardamom Milk Buns (6)</h3>
+        <p>Soft, pull-apart buns brushed with cardamom-scented milk glaze.</p>
+        <div class="price">₹240</div>
+      </div>
+      <div class="menu-card reveal">
+        <span class="tag">By the slice</span>
+        <h3>Oven Toast, Two Ways</h3>
+        <p>Butter & garlic, or honey & sea salt — made to order at the counter.</p>
+        <div class="price">₹90</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <div class="wrap reveal">
+    <blockquote>"The kind of crust you can hear from across the kitchen."</blockquote>
+    <cite>— A regular, most Saturday mornings</cite>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap visit-grid">
+    <div class="reveal">
+      <div class="section-head" style="margin-bottom: 28px;">
+        <div class="eyebrow">Visit</div>
+        <h2>Find the ovens</h2>
+      </div>
+      <div class="info-row">
+        <span class="label">Address</span>
+        <span class="value">MP Nagar Zone II, Bhopal</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Hours</span>
+        <span class="value">Tue–Sun, 7 AM – 6 PM</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Phone</span>
+        <span class="value">+91 98XXX XXXXX</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Order ahead</span>
+        <span class="value">WhatsApp preferred</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <form onsubmit="event.preventDefault(); alert('This is a sample site — hook this form up to WhatsApp or email for a real client.');">
+        <div>
+          <label for="name">Your name</label>
+          <input id="name" type="text" placeholder="e.g. Riya Sharma" required>
+        </div>
+        <div>
+          <label for="order">What would you like to order?</label>
+          <textarea id="order" placeholder="e.g. 2 Country Sourdough, 1 Cardamom buns"></textarea>
+        </div>
+        <div>
+          <label for="pickup">Pickup day</label>
+          <input id="pickup" type="text" placeholder="e.g. Saturday morning">
+        </div>
+        <button type="submit">Send order request</button>
+        <p class="form-note">We'll confirm availability over WhatsApp before pickup.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Aata & Ember — Bhopal</div>
+    <div>Sample site · built to demonstrate web design</div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
